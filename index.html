@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jacobian Learning Module</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; margin: 0; background: #f4f4f9; color: #333; }
+        header { background: #2c3e50; color: white; padding: 1rem; text-align: center; }
+        nav { display: flex; justify-content: center; background: #34495e; position: sticky; top: 0; }
+        nav button { background: none; border: none; color: white; padding: 14px 20px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        nav button:hover { background: #1abc9c; }
+        .content-section { display: none; padding: 20px; max-width: 900px; margin: auto; background: white; min-height: 80vh; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .active { display: block; }
+        .quiz-container { background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 5px solid #3498db; }
+        .btn-submit { background: #27ae60; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        .hint-btn { background: #f39c12; color: white; border: none; padding: 5px 10px; cursor: pointer; font-size: 12px; margin-left: 10px; border-radius: 3px; }
+        #result, #postResult { font-weight: bold; margin-top: 20px; padding: 15px; border-radius: 5px; }
+        .theory-box { background: #ecf0f1; padding: 20px; border-radius: 10px; }
+        code { background: #eee; padding: 2px 5px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>The Jacobian Determinant</h1>
+</header>
+
+<nav>
+    <button onclick="showSection('aim')">AIM</button>
+    <button onclick="showSection('theory')">Theory</button>
+    <button onclick="showSection('welcome-test')">Welcome Test</button>
+    <button onclick="showSection('post-test')">Posttest</button>
+</nav>
+
+<section id="aim" class="content-section active">
+    <h2>Project Aim</h2>
+    <p>The primary objective of this module is to provide an interactive platform for students to:</p>
+    <ul>
+        <li>Understand the mathematical foundation of <strong>Jacobian Transformations</strong>.</li>
+        <li>Apply Jacobian matrices to change variables in multiple integrals.</li>
+        <li>Evaluate their understanding through progressive diagnostic testing.</li>
+        <li>Master the relationship between Cartesian, Polar, and Spherical coordinate systems.</li>
+    </ul>
+</section>
+
+<section id="theory" class="content-section">
+    <h2>Jacobian Theory & Applications</h2>
+    <div class="theory-box">
+        <h3>1. What is the Jacobian?</h3>
+        <p>The Jacobian is a determinant used when changing variables in multiple integrals. If we have functions $u(x, y)$ and $v(x, y)$, the Jacobian of $x$ and $y$ with respect to $u$ and $v$ is denoted as:</p>
+        <p style="text-align:center; font-weight:bold;">J = ∂(x, y) / ∂(u, v)</p>
+        
+        <h3>2. The Formula</h3>
+        <p>For two variables, the Jacobian determinant is defined as:</p>
+        <p style="text-align:center;">$J = \begin{vmatrix} \frac{\partial x}{\partial u} & \frac{\partial x}{\partial v} \\ \frac{\partial y}{\partial u} & \frac{\partial y}{\partial v} \end{vmatrix}$</p>
+
+        <h3>3. Applications</h3>
+        <ul>
+            <li><strong>Coordinate Transformation:</strong> Converting integrals from Cartesian $(x,y)$ to Polar $(r, \theta)$.</li>
+            <li><strong>Area/Volume Scaling:</strong> The Jacobian represents the "magnification factor" or the ratio of areas between the two coordinate systems.</li>
+            <li><strong>Differential Equations:</strong> Used in the linearization of non-linear systems.</li>
+        </ul>
+
+        <h3>4. Steps to Solve</h3>
+        <ol>
+            <li>Identify the transformation equations (e.g., $x = f(u,v)$ and $y = g(u,v)$).</li>
+            <li>Find the four partial derivatives: $\frac{\partial x}{\partial u}, \frac{\partial x}{\partial v}, \frac{\partial y}{\partial u}, \frac{\partial y}{\partial v}$.</li>
+            <li>Arrange them into a $2 \times 2$ (or $3 \times 3$) matrix.</li>
+            <li>Calculate the determinant of the matrix.</li>
+            <li>Substitute the absolute value of this determinant into your integral.</li>
+        </ol>
+    </div>
+</section>
+
+<section id="welcome-test" class="content-section">
+    <h2>Welcome Test (10 Marks)</h2>
+    <p>Answer these 5 medium-level questions. Each carries 2 marks.</p>
+    <div id="welcome-quiz">
+        <div class="quiz-container">
+            <p>1. If $x = r \cos\theta$ and $y = r \sin\theta$, what is the Jacobian $J(r, \theta)$?</p>
+            <input type="radio" name="q1" value="0"> $1$ | 
+            <input type="radio" name="q1" value="2"> $r$ | 
+            <input type="radio" name="q1" value="0"> $r^2$
+        </div>
+        <div class="quiz-container">
+            <p>2. The Jacobian is primarily used for ____ in integration.</p>
+            <input type="radio" name="q2" value="2"> Change of variables | 
+            <input type="radio" name="q2" value="0"> Addition | 
+            <input type="radio" name="q2" value="0"> Finding limits
+        </div>
+        <div class="quiz-container">
+            <p>3. If $u=x+y$ and $v=x-y$, what is the value of $\frac{\partial(u,v)}{\partial(x,y)}$?</p>
+            <input type="radio" name="q3" value="0"> $0$ | 
+            <input type="radio" name="q3" value="2"> $-2$ | 
+            <input type="radio" name="q3" value="0"> $2x$
+        </div>
+        <div class="quiz-container">
+            <p>4. True or False: The Jacobian matrix must be square to calculate a determinant.</p>
+            <input type="radio" name="q4" value="2"> True | 
+            <input type="radio" name="q4" value="0"> False
+        </div>
+        <div class="quiz-container">
+            <p>5. If $J$ is the Jacobian of $(x,y)$ to $(u,v)$, then the inverse Jacobian $J'$ is equal to:</p>
+            <input type="radio" name="q5" value="2"> $1/J$ | 
+            <input type="radio" name="q5" value="0"> $J^2$ | 
+            <input type="radio" name="q5" value="0"> $-J$
+        </div>
+        <button class="btn-submit" onclick="gradeWelcomeTest()">Submit Welcome Test</button>
+        <div id="result"></div>
+    </div>
+</section>
+
+<section id="post-test" class="content-section">
+    <h2>Posttest (20 Marks)</h2>
+    <p>Test your mastery. Hints on 4-mark questions cost 1 mark.</p>
+    
+    <div class="quiz-container">
+        <p>1. (4 Marks) Calculate the Jacobian for $x = u^2 - v^2$ and $y = 2uv$.
+        <button class="hint-btn" onclick="useHint('h1', 1)">View Hint (-1 mark)</button></p>
+        <p id="h1" style="display:none; color: #d35400;">Hint: Partial derivatives are $2u, -2v, 2v, 2u$.</p>
+        <input type="text" id="pq1" placeholder="Your answer">
+    </div>
+
+    <div class="quiz-container">
+        <p>2. (4 Marks) In Spherical coordinates, what is the Jacobian?
+        <button class="hint-btn" onclick="useHint('h2', 2)">View Hint (-1 mark)</button></p>
+        <p id="h2" style="display:none; color: #d35400;">Hint: It involves $r^2$ and $\sin\phi$.</p>
+        <input type="text" id="pq2" placeholder="Your answer">
+    </div>
+
+    <div class="quiz-container">
+        <p>3. (3 Marks) If $x=u(1-v)$ and $y=uv$, find $J$.</p>
+        <input type="text" id="pq3">
+    </div>
+
+    <div class="quiz-container">
+        <p>4. (3 Marks) If the Jacobian determinant is 0, the transformation is ____.</p>
+        <input type="radio" name="pq4" value="3"> Singular/Dependent | 
+        <input type="radio" name="pq4" value="0"> Linear | 
+        <input type="radio" name="pq4" value="0"> Perfect
+    </div>
+
+    <div class="quiz-container">
+        <p>5. (2 Marks) What is the partial derivative of $x=r\cos\theta$ with respect to $\theta$?</p>
+        <input type="text" id="pq5">
+    </div>
+
+    <div class="quiz-container">
+        <p>6. (2 Marks) Does changing the order of variables change the sign of $J$?</p>
+        <input type="radio" name="pq6" value="2"> Yes | 
+        <input type="radio" name="pq6" value="0"> No
+    </div>
+
+    <div class="quiz-container">
+        <p>7. (2 Marks) The Jacobian of $(x,y)$ with respect to $(x,y)$ is always:</p>
+        <input type="number" id="pq7">
+    </div>
+
+    <button class="btn-submit" onclick="gradePostTest()">Submit Posttest</button>
+    <div id="postResult"></div>
+</section>
+
+<script>
+    let hintsUsed = 0;
+
+    function showSection(id) {
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function gradeWelcomeTest() {
+        let score = 0;
+        let q = document.querySelectorAll('#welcome-quiz input:checked');
+        q.forEach(input => score += parseInt(input.value));
+        
+        let res = document.getElementById('result');
+        if(score > 7) {
+            res.innerHTML = `Score: ${score}/10. <br>Well done! You know Jacobian.`;
+            res.style.background = "#d4edda";
+        } else {
+            res.innerHTML = `Score: ${score}/10. <br>You have to study Jacobian more.`;
+            res.style.background = "#f8d7da";
+        }
+    }
+
+    function useHint(id, qNum) {
+        let h = document.getElementById(id);
+        if(h.style.display === "none") {
+            h.style.display = "block";
+            hintsUsed++;
+        }
+    }
+
+    function gradePostTest() {
+        let score = 0;
+        
+        // Q1 (4 marks) - Answer: 4(u^2 + v^2)
+        if(document.getElementById('pq1').value.toLowerCase().includes('4')) score += 4;
+        // Q2 (4 marks) - Answer: r^2 sin
+        if(document.getElementById('pq2').value.toLowerCase().includes('sin')) score += 4;
+        // Q3 (3 marks) - Answer: u
+        if(document.getElementById('pq3').value.toLowerCase() === 'u') score += 3;
+        // Q4 (3 marks)
+        let q4 = document.querySelector('input[name="pq4"]:checked');
+        if(q4) score += parseInt(q4.value);
+        // Q5 (2 marks) - Answer: -r sin theta
+        if(document.getElementById('pq5').value.toLowerCase().includes('sin')) score += 2;
+        // Q6 (2 marks)
+        let q6 = document.querySelector('input[name="pq6"]:checked');
+        if(q6) score += parseInt(q6.value);
+        // Q7 (2 marks) - Answer: 1
+        if(document.getElementById('pq7').value == "1") score += 2;
+
+        let finalScore = score - hintsUsed;
+        let res = document.getElementById('postResult');
+        res.innerHTML = `Final Score: ${finalScore}/20 (Penalty for hints: ${hintsUsed})`;
+        res.style.background = "#3498db";
+        res.style.color = "white";
+    }
+</script>
+
+</body>
+</html>
